@@ -79,7 +79,17 @@ def bootstrap(Xs, y, feats, alpha, l1):
                 stability={f: sel[f] / N_BOOT for f in feats})
 
 
+LABELS = {
+    "OST_vocabulary_sophistication": "WordNet Senses per Content Word",
+    "OST_context_sensitive_count": "WordNet Form–Lemma Mismatches",
+}
+
+
 def title_case(name):
+    return LABELS.get(name, default_label(name))
+
+
+def default_label(name):
     return name.replace("OST_", "").replace("_", " ").title()
 
 
@@ -131,6 +141,7 @@ def main():
     os.makedirs(FIG_DIR, exist_ok=True)
     fig, axes = plt.subplots(1, 2, figsize=(7.48, 2.9))
     panels = [("Native (L1)", "Native speakers"), ("Non-native (L2)", "Non-native speakers")]
+    panel_features = []
     for ax, (key, disp) in zip(axes, panels):
         g = groups[key]
         order = np.argsort(np.abs(g["coef"]))              # ascending |beta|
@@ -143,7 +154,8 @@ def main():
                 ax.barh(yi, b, facecolor="white", edgecolor="black", hatch="////", height=0.62)
         ax.axvline(0, color="black", lw=0.8)
         ax.set_yticks(range(len(feats)))
-        ax.set_yticklabels([title_case(f) for f in feats], fontsize=8)
+        panel_features.append(feats)
+        ax.set_yticklabels([default_label(f) for f in feats], fontsize=8)
         ax.set_xlabel("Standardized coefficient", fontsize=8)
         ax.set_title(f"{disp} (n = {g['n']}, {g['p']} features)\n"
                      f"R² = {g['r2']:.3f}, Adj. R² = {g['adj']:.3f}", fontsize=8.5)
@@ -155,6 +167,13 @@ def main():
     fig.legend(handles=leg, loc="lower center", ncol=2, fontsize=8, frameon=False,
                bbox_to_anchor=(0.5, -0.02))
     plt.tight_layout(rect=[0, 0.06, 1, 1])
+    # Wrap the longer labels only in the figure, after sizing the panels.
+    for ax, names in zip(axes, panel_features):
+        labels = [title_case(f).replace("Senses per", "Senses\nper")
+                  .replace("Lemma Mismatches", "Lemma\nMismatches") for f in names]
+        for tick in ax.set_yticklabels(labels):
+            if "\n" in tick.get_text():
+                tick.set_linespacing(1.15)
     png = os.path.join(FIG_DIR, "figure3_group_coefficients_bw.png")
     pdf = os.path.join(FIG_DIR, "figure3_group_coefficients_bw.pdf")
     plt.savefig(png, dpi=500, bbox_inches="tight")

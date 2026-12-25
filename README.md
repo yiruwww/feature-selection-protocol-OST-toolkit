@@ -15,10 +15,9 @@ Python toolkit for extracting linguistic features from written texts. Uses NLTK,
 | Variability | `word_length_variance`, `syllable_variance` |
 | Clausal | `num_t_units`, `mean_length_t_unit`, `dependent_clauses_per_t_unit` |
 
-The table mirrors the code modules. `context_sensitive_count` is computed in the
-accuracy module and reported as a lexical feature in the paper. It counts words whose
-surface form differs from the first lemma of their first WordNet sense, a surface-form
-heuristic that involves no word-sense disambiguation.
+The paper reports `vocabulary_sophistication` as WordNet Senses per Content Word
+and `context_sensitive_count` as WordNet Form–Lemma Mismatches. The accuracy
+module computes the latter, which the paper classifies as a lexical feature.
 
 The extractor computes these 20 core indicators. The analysis dataset under
 `data/` additionally contains 10 indices from the original feature

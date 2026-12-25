@@ -20,7 +20,7 @@ Human raters evaluated writing samples using the Writing Quality Scale for Highe
 
 ## S1.2 OST Linguistic Features
 
-We extracted 30 linguistic features using NLTK for tokenization and lexical analysis, spaCy for dependency parsing and clause identification, and LanguageTool for error detection. The Open-Source Toolkit (OST) released package implements 20 of the 30 features as a stand-alone extractor and distributes the remaining 10 indices (the argumentation, collocation, narrativity, and concreteness measures and the T-units-per-sentence ratio) as precomputed values with the dataset. Features are organized below by the toolkit's eight code modules (surface, lexical, word-form variability, syntactic, clausal, readability, cohesion, accuracy). Eight features are raw integer counts (word count, number of complex sentences, polysemous word count, context-sensitive word count, bigram count, adjective-noun pairs, number of T-units, and error count). A Java Runtime Environment (version 17 or higher for LanguageTool 6.6 and later) is required for error detection.
+We extracted 30 linguistic features using NLTK for tokenization and lexical analysis, spaCy for dependency parsing and clause identification, and LanguageTool for error detection. The Open-Source Toolkit (OST) released package implements 20 of the 30 features as a stand-alone extractor and distributes the remaining 10 indices (the argumentation, collocation, narrativity, and concreteness measures and the T-units-per-sentence ratio) as precomputed values with the dataset. Features are organized below by the toolkit's eight code modules (surface, lexical, word-form variability, syntactic, clausal, readability, cohesion, accuracy). Eight features are raw integer counts (word count, number of complex sentences, polysemous word count, WordNet form–lemma mismatches, bigram count, adjective-noun pairs, number of T-units, and error count). A Java Runtime Environment (version 17 or higher for LanguageTool 6.6 and later) is required for error detection.
 
 ### Surface Features
 
@@ -32,13 +32,13 @@ We extracted 30 linguistic features using NLTK for tokenization and lexical anal
 
 ### Lexical Features
 
-**Vocabulary sophistication (OST_vocabulary_sophistication).** Mean number of WordNet senses per content word (alphabetic tokens that are not stop words and have a WordNet entry), divided by 10 and capped at 1. The index uses no word-frequency list.
+**WordNet senses per content word (OST_vocabulary_sophistication).** Mean number of WordNet senses across alphabetic tokens with a WordNet entry, excluding stop words. We divided the mean by 10 and capped the result at 1. The index uses no word-frequency list.
 
 **Lexical diversity (OST_lexical_diversity).** Type-token ratio (unique word types / total tokens). Higher values indicate greater vocabulary range and less repetition.
 
 **Polysemous word count (OST_polysemy_word).** Content words with multiple WordNet senses, indicating semantic flexibility.
 
-**Context-sensitive word count (OST_context_sensitive_count).** Number of words whose surface form differs from the first lemma of their first WordNet sense, counting alphabetic words whose lemma is a WordNet entry. This is a surface-form heuristic and involves no word-sense disambiguation. (Computed in the accuracy module of the released code; reported as a lexical feature.)
+**WordNet form–lemma mismatches (OST_context_sensitive_count).** We considered alphabetic tokens whose spaCy lemma appears in WordNet. For each token with a WordNet entry, we compared its lowercase form with the first lemma of its first listed sense and counted each difference. This comparison involves no word-sense disambiguation. The code computes this lexical feature in the accuracy module.
 
 **Word concreteness (OST_word_concreteness).** Proportion of concrete versus abstract words: the share of concrete words among the words of a text that appear on a list of 22 concrete and 20 abstract words (0.5 when none appears). (The extractor computes it only as a component of text ease.)
 

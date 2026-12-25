@@ -22,10 +22,10 @@ MODULES = [
         ("num_complex_sentences", "Complex Sentences"),
     ]),
     ("Lexical", "Lexical", [
-        ("vocabulary_sophistication", "Vocabulary Sophistication"),
+        ("vocabulary_sophistication", "WordNet Senses per Content Word"),
         ("lexical_diversity", "Lexical Diversity"),
         ("polysemy_word", "Polysemy Word Count"),
-        ("context_sensitive_count", "Context-Sensitive Count"),
+        ("context_sensitive_count", "WordNet Form–Lemma Mismatches"),
         ("word_concreteness", "Word Concreteness"),
         ("bigram_count", "Bigram Count"),
         ("bigram_diversity", "Bigram Diversity"),

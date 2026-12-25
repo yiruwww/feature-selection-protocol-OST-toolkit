@@ -103,6 +103,15 @@ def main():
     fig.legend(handles=leg, loc="lower center", ncol=2, fontsize=7.5, frameon=False,
                bbox_to_anchor=(0.28, -0.02))
     plt.tight_layout(rect=[0, 0.05, 1, 1])
+    # Apply the longer labels after layout to preserve the panel dimensions.
+    labels = {
+        "OST_vocabulary_sophistication": "WordNet Senses\nper Content Word",
+        "OST_context_sensitive_count": "WordNet Form–Lemma\nMismatches",
+    }
+    for ax, names in zip(axes, (feats_b, feats_s)):
+        for tick in ax.set_yticklabels([labels.get(f, tc(f)) for f in names]):
+            if "\n" in tick.get_text():
+                tick.set_linespacing(1.0)
 
     os.makedirs(FIG_DIR, exist_ok=True)
     png = os.path.join(FIG_DIR, "figure2_full_model_bw.png")
